@@ -1,9 +1,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} — {{ site.Title }}{{ end }}</title>
+{{/* Name the author on the homepage and keep individual page titles first elsewhere. */}}
+{{ $homeTitle := printf "%s — %s" site.Title site.Params.author }}
+<title>{{ if .IsHome }}{{ $homeTitle }}{{ else }}{{ .Title }} — {{ site.Title }}{{ end }}</title>
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
 <link rel="canonical" href="{{ .Permalink }}">
+
+{{/* Only the author's profile page declares these public accounts as the same person. */}}
+{{ with .Params.profiles }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": {{ $.Permalink }},
+  "mainEntity": {
+    "@type": "Person",
+    "name": {{ site.Params.author }},
+    "url": {{ $.Permalink }},
+    "sameAs": {{ . }}
+  }
+}
+</script>
+{{ end }}
 
 {{/* favicons + icons */}}
 <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32">
@@ -16,7 +35,7 @@
 <meta name="theme-color" content="#211f1b" media="(prefers-color-scheme: dark)">
 
 {{/* social link previews */}}
-{{ $ogTitle := cond .IsHome site.Title .Title }}
+{{ $ogTitle := cond .IsHome $homeTitle .Title }}
 {{ $ogDesc := or .Description site.Params.description }}
 {{ $ogImage := "og-image.png" | absURL }}
 <meta property="og:site_name" content="{{ site.Title }}">

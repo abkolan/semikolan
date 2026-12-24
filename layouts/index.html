@@ -1,5 +1,11 @@
 {{ define "main" }}
 <div class="frame home">
+  {{/* Link the author's name to the About page without changing the navigation label. */}}
+  {{ with site.GetPage "/about" }}
+  <div class="page-head">
+    <p class="page-sub">Written by <a href="{{ .RelPermalink }}">{{ site.Params.author }}</a></p>
+  </div>
+  {{ end }}
   <p class="section-label">Posts</p>
   <ul class="post-list">
     {{ range first 3 (where site.RegularPages "Section" "blog").ByDate.Reverse }}

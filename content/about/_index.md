@@ -1,5 +1,12 @@
 ---
-title: "About"
+title: "About Abhilash Kolanthara"
+description: "I lead engineering teams and write about software, systems, and retro games on semikolan."
+params:
+  # Public profiles listed under Elsewhere below.
+  profiles:
+    - https://github.com/abkolan
+    - https://www.linkedin.com/in/akolanthara/
+    - https://x.com/abkolan
 ---
 
 I'm **Abhilash Kolanthara**, AB for short. I've been an engineer for more than 20 years now. In my day job I manage and lead multiple engineering teams; otherwise I like cricket (especially Test cricket), retro games, and coffee.
