@@ -1,6 +1,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+{{/* Keep Search Console ownership verified on the shared .dev and .me homepage. */}}
+{{ if .IsHome }}
+<meta name="google-site-verification" content="-SmNdWersd3sjAffAvZchu1b702qIm06SW2B92X52N4">
+<meta name="google-site-verification" content="PfpTnsSBVjq3k5dOlKLC4S6Dg7a8cjhtnx-3krcu-rc">
+{{ end }}
 {{/* Name the author on the homepage and keep individual page titles first elsewhere. */}}
 {{ $homeTitle := printf "%s — %s" site.Title site.Params.author }}
 <title>{{ if .IsHome }}{{ $homeTitle }}{{ else }}{{ .Title }} — {{ site.Title }}{{ end }}</title>
