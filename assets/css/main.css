@@ -1,5 +1,6 @@
 /* semikolan.dev — theme styles (ported from design spec) */
   :root {
+    --page-bg: #fcfcfb;
     /* ---- warm paper, light ---- */
     --paper:      #faf9f5;
     --paper-sink: #f2efe7;
@@ -49,6 +50,7 @@
 
   @media (prefers-color-scheme: dark) {
     :root {
+      --page-bg: #121416;
       --paper:#1a1917; --paper-sink:#211f1b; --ink:#e9e5db; --ink-soft:#cfcabd;
       --muted:#9d988c; --hair:#302e29; --hair-soft:#262420; --clay:#94a9d9;
       --mark:rgba(214,178,94,0.26);
@@ -57,6 +59,7 @@
     }
   }
   :root[data-theme="light"] {
+    --page-bg: #fcfcfb;
     --paper:#faf9f5; --paper-sink:#f2efe7; --ink:#1a1613; --ink-soft:#3a352d;
     --muted:#6e6a61; --hair:#e7e3d9; --hair-soft:#efece3; --clay:#3b4f7a;
     --mark:rgba(214,178,94,0.34);
@@ -64,6 +67,7 @@
     --c-comment:#6f6a5f; --c-keyword:#8a5a3c; --c-string:#5e6b45; --c-fn:#4a4740; --c-num:#7a6a3f;
   }
   :root[data-theme="dark"] {
+    --page-bg: #121416;
     --paper:#1a1917; --paper-sink:#211f1b; --ink:#e9e5db; --ink-soft:#cfcabd;
     --muted:#9d988c; --hair:#302e29; --hair-soft:#262420; --clay:#94a9d9;
     --mark:rgba(214,178,94,0.26);
@@ -80,7 +84,8 @@
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
-    background: var(--paper);
+    /* Keep the reading background independent of inverse text and controls. */
+    background: var(--page-bg);
     color: var(--ink);
     font-family: var(--serif);
     font-size: var(--fs-base);
