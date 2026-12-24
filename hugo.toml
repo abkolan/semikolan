@@ -2,7 +2,8 @@ baseURL = "https://semikolan.dev/"
 title = "semikolan"
 defaultContentLanguage = "en"
 enableGitInfo = true
-enableRobotsTXT = true
+# Serve static/robots.txt without overwriting it during the build.
+enableRobotsTXT = false
 capitalizeListTitles = false
 
 [params]
