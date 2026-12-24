@@ -35,9 +35,9 @@
 <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
 <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
 
-{{/* mobile browser UI color — matches the header band, per theme */}}
-<meta name="theme-color" content="#f2efe7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#211f1b" media="(prefers-color-scheme: dark)">
+{{/* Match the mobile browser background to the page for each system theme. */}}
+<meta name="theme-color" content="#f1f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17221f" media="(prefers-color-scheme: dark)">
 
 {{/* social link previews */}}
 {{ $ogTitle := cond .IsHome $homeTitle .Title }}
