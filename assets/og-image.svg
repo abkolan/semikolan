@@ -1,12 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <title>semikolan.dev</title>
-  <!-- Export with Menlo installed: rsvg-convert assets/og-image.svg -o assets/og-image.png -->
+  <title>semikolan; by Abhilash Kolanthara</title>
+  <!-- Export with Menlo and Iowan Old Style installed: rsvg-convert assets/og-image.svg -o assets/og-image.png -->
   <rect width="1200" height="630" fill="#fff"/>
   <rect width="1200" height="10" fill="#3b4f7a"/>
   <!-- Mirror the header wordmark. The page title and description appear below the image. -->
   <g font-family="Menlo, monospace" text-anchor="middle">
     <text x="556" y="322" font-size="146" font-weight="bold" letter-spacing="-3" fill="#1a1613">semi<tspan fill="#3b4f7a">kolan</tspan><tspan fill="#6e6a61">;</tspan></text>
     <rect x="1000" y="201" width="64" height="138" rx="3" fill="#3b4f7a"/>
-    <text x="600" y="450" font-size="48" fill="#6e6a61">semikolan.dev</text>
+    <!-- Match the site's serif byline beneath the monospace wordmark. -->
+    <text x="600" y="450" font-family="Iowan Old Style, Georgia, serif" font-size="56" fill="#3a352d">by Abhilash Kolanthara</text>
   </g>
 </svg>
