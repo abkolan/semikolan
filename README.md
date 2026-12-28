@@ -44,7 +44,8 @@ layouts/            Templates (baseof, index, single, list, partials)
   _default/_markup/ Render hooks (code blocks, tables, headings)
   shortcodes/       callout.html
 assets/css/main.css Single-file design system (CSS custom properties)
-static/             Favicons, social image, manifest, robots.txt
+assets/og-image.*   Social card source (SVG) and exported PNG
+static/             Favicons, manifest, robots.txt
 hugo.toml           Site config (menus, outputs, taxonomies, markup)
 ```
 

@@ -27,10 +27,11 @@ hugo --minify
   - `layouts/_default/_markup/` — render hooks (code blocks, tables, headings)
   - `layouts/partials/` — shared partials
   - `layouts/shortcodes/` — shortcodes (e.g. `callout.html`)
-- **`assets/`** — CSS/JS processed by Hugo Pipes
+- **`assets/`** — styles, scripts, and the social card processed by Hugo Pipes
   - `assets/css/main.css` — the entire design system as CSS custom properties (`--paper`, `--ink`, `--clay`, `--serif`, `--mono`, …); light / dark / system themes
   - `assets/js/search.js` — dependency-free client-side search
-- **`static/`** — files copied as-is to the output (favicons, social image, manifest, robots.txt)
+  - `assets/og-image.svg` — social card source. Export the matching PNG with the command in the SVG.
+- **`static/`** — files copied as-is to the output (favicons, manifest, robots.txt)
 - **`archetypes/`** — front-matter templates for new content
 
 Since the theme is first-party, edit `layouts/` and `assets/css/main.css` directly — there is no separate theme directory to override.

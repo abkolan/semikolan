@@ -47,7 +47,18 @@
 {{/* social link previews */}}
 {{ $ogTitle := cond .IsHome $homeTitle .Title }}
 {{ $ogDesc := or .Description site.Params.description }}
-{{ $ogImage := "og-image.png" | absURL }}
+{{/* Keep /og-image.png available to older shares. Give new shares a fresh URL when the artwork changes. */}}
+{{ $card := resources.Get "og-image.png" }}
+{{ $card.Publish }}
+{{ $image := $card | fingerprint }}
+{{ $ogImage := $image.Permalink }}
+{{/* A preview needs its own image before it ships. Page canonicals still point to semikolan.dev. */}}
+{{ if ne (os.Getenv "CF_PAGES_BRANCH") "main" }}
+  {{ with os.Getenv "CF_PAGES_URL" }}
+    {{ $ogImage = printf "%s%s" (strings.TrimSuffix "/" .) $image.RelPermalink }}
+  {{ end }}
+{{ end }}
+{{ $imageAlt := printf "Wordmark for %s" (urls.Parse site.BaseURL).Host }}
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:title" content="{{ $ogTitle }}">
 <meta property="og:description" content="{{ $ogDesc }}">
@@ -56,10 +67,15 @@
 <meta property="og:url" content="{{ .Permalink }}">
 {{- end }}
 <meta property="og:image" content="{{ $ogImage }}">
+<meta property="og:image:type" content="{{ $card.MediaType.Type }}">
+<meta property="og:image:width" content="{{ $card.Width }}">
+<meta property="og:image:height" content="{{ $card.Height }}">
+<meta property="og:image:alt" content="{{ $imageAlt }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ $ogTitle }}">
 <meta name="twitter:description" content="{{ $ogDesc }}">
 <meta name="twitter:image" content="{{ $ogImage }}">
+<meta name="twitter:image:alt" content="{{ $imageAlt }}">
 
 {{ $css := resources.Get "css/main.css" | resources.Minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
