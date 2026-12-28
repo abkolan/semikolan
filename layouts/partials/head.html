@@ -58,7 +58,8 @@
     {{ $ogImage = printf "%s%s" (strings.TrimSuffix "/" .) $image.RelPermalink }}
   {{ end }}
 {{ end }}
-{{ $imageAlt := printf "Wordmark for %s" (urls.Parse site.BaseURL).Host }}
+{{/* Read out the wordmark and byline on both social platforms. */}}
+{{ $imageAlt := printf "%s; by %s" site.Title site.Params.author }}
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:title" content="{{ $ogTitle }}">
 <meta property="og:description" content="{{ $ogDesc }}">
