@@ -123,6 +123,8 @@
     display: flex; align-items: center; gap: 1rem;
   }
   .wordmark {
+    /* Keep the blinking cursor on the same line as the name. */
+    white-space: nowrap;
     font-family: var(--mono); font-size: 1.02rem; font-weight: 600;
     letter-spacing: -0.02em; color: var(--ink); text-decoration: none;
   }
@@ -178,7 +180,7 @@
   .ts-opt[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
   .ts-opt:focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; }
 
-  /* mobile menu (hamburger) — hidden on desktop, shown under 600px */
+  /* The compact header reveals the menu button at the breakpoint below. */
   .nav-toggle {
     display: none; appearance: none; border: 1px solid var(--hair); background: transparent;
     color: var(--ink-soft); width: 2rem; height: 2rem; border-radius: 8px;
@@ -725,12 +727,13 @@
     letter-spacing: 0.09em; color: var(--muted); margin: 0 0 var(--sp-3); min-height: 1em;
   }
   #search-results .entry.essay .hang { text-transform: uppercase; }
-  #search-results mark { background: var(--mark); }
+  /* Use full-contrast text on the highlight even inside muted snippets. */
+  #search-results mark { color: var(--ink); }
 
   /* ---------- responsive ---------- */
-  /* Header: below the width where wordmark + nav + icons fit on one row,
-     drop the nav to its own full-width row and let it wrap; icons stay right. */
-  @media (max-width: 600px) {
+  /* Switch to the compact menu before the full navigation crowds the theme controls.
+     Leave room for wider fallback fonts and larger default text sizes. */
+  @media (max-width: 44rem) {
     .nav-toggle { display: inline-grid; }
     .bar { flex-wrap: wrap; align-items: center; gap: 0.6rem; }
     .theme-switch { margin-left: auto; }
