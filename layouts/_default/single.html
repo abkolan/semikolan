@@ -6,6 +6,12 @@
     {{ with .ReadingTime }}<span class="sep">;</span><span>{{ . }} min read</span>{{ end }}
   </p>
   <h1 class="title">{{ .Title }} <a class="anchor" href="{{ .RelPermalink }}" aria-label="Copy link to this post">#</a></h1>
+  {{- /* Only posts and TIL notes get bylines. Standalone pages share this template. */ -}}
+  {{ if eq .Section "blog" "til" }}
+    {{- with site.GetPage "/about" }}
+      <p class="page-sub">By <a rel="author" href="{{ .RelPermalink }}">{{ site.Params.author }}</a></p>
+    {{- end }}
+  {{- end }}
   {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
 
   {{/* Hugo appends footnotes to the end of .Content; split the trailing block out

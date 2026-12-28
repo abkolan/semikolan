@@ -6,8 +6,8 @@
 <meta name="google-site-verification" content="-SmNdWersd3sjAffAvZchu1b702qIm06SW2B92X52N4">
 <meta name="google-site-verification" content="PfpTnsSBVjq3k5dOlKLC4S6Dg7a8cjhtnx-3krcu-rc">
 {{ end }}
-{{/* Name the author on the homepage and keep individual page titles first elsewhere. */}}
-{{ $homeTitle := printf "%s — %s" site.Title site.Params.author }}
+{{/* Lead with the author on the homepage and the page title elsewhere. */}}
+{{ $homeTitle := printf "%s — %s" site.Params.author site.Title }}
 <title>{{ if .IsHome }}{{ $homeTitle }}{{ else }}{{ .Title }} — {{ site.Title }}{{ end }}</title>
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
 {{- /* Missing paths have no canonical URL. Keep the error page out of search too. */ -}}
