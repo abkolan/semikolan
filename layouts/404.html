@@ -1,0 +1,9 @@
+{{ define "main" }}
+{{/* A top-level 404.html stops Cloudflare Pages from serving the homepage for missing paths. */}}
+<div class="frame">
+  <header class="page-head">
+    <h1 class="page-title">404 · Page not found</h1>
+    <p class="page-sub">This page doesn't exist. <a href="{{ site.Home.RelPermalink }}">Go home</a> or <a href="{{ "/search/" | relURL }}">search the site</a>.</p>
+  </header>
+</div>
+{{ end }}

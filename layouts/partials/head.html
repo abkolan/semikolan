@@ -10,7 +10,12 @@
 {{ $homeTitle := printf "%s — %s" site.Title site.Params.author }}
 <title>{{ if .IsHome }}{{ $homeTitle }}{{ else }}{{ .Title }} — {{ site.Title }}{{ end }}</title>
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+{{- /* Missing paths have no canonical URL. Keep the error page out of search too. */ -}}
+{{- if eq .Kind "404" }}
+<meta name="robots" content="noindex">
+{{- else }}
 <link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
 
 {{/* Only the author's profile page declares these public accounts as the same person. */}}
 {{ with .Params.profiles }}
@@ -47,7 +52,9 @@
 <meta property="og:title" content="{{ $ogTitle }}">
 <meta property="og:description" content="{{ $ogDesc }}">
 <meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
+{{- if ne .Kind "404" }}
 <meta property="og:url" content="{{ .Permalink }}">
+{{- end }}
 <meta property="og:image" content="{{ $ogImage }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ $ogTitle }}">
